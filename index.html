@@ -384,7 +384,7 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 </tr>
 <tr>
 <td>A8</td>
-<td>Sprawl: overlapping jobs, two bots watching one inbox, routines nobody needs. One operator cut 57 Bots to 38 and 47 routines to 38 (about 155 scheduled runs per weekday to about 67) and reports "Bots without routines cost basically nothing while they sit idle, so the real savings came from cutting routines, not bots."</td>
+<td>Sprawl: overlapping jobs, two bots watching one inbox, routines nobody needs.<br>One operator:<br>• cut 57 Bots to 38<br>• cut 47 routines to 38 (about 155 scheduled runs per weekday to about 67)<br>• reports "Bots without routines cost basically nothing while they sit idle, so the real savings came from cutting routines, not bots."</td>
 <td><a href="#src-U1">[U1]</a></td>
 <td>User write-up (self-reported)</td>
 </tr>
@@ -396,7 +396,7 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 </tr>
 <tr>
 <td>A10</td>
-<td>Rule fan-out and one dominant watcher: 81 to 94% of one operator's tokens were bots rereading repeated context; ~535 wakes/day, estimated 53% from bots or coding agents messaging his bots; one watcher made about 448 of ~634 weekly routine runs; on-demand charges of $500+ on two consecutive days. Fixes: message another Bot only when it must act, turn the watcher into a script that wakes a Bot only on change, fresh chats.</td>
+<td>Rule fan-out and one dominant watcher:<br>• 81 to 94% of one operator's tokens were bots rereading repeated context<br>• ~535 wakes/day, estimated 53% from bots or coding agents messaging his bots<br>• one watcher made about 448 of ~634 weekly routine runs<br>• on-demand charges of $500+ on two consecutive days<br>Fixes:<br>• message another Bot only when it must act<br>• turn the watcher into a script that wakes a Bot only on change<br>• fresh chats.</td>
 <td><a href="#src-U4">[U4]</a></td>
 <td>User write-up (self-reported)</td>
 </tr>
@@ -444,7 +444,13 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <p>User write-ups (not official):</p>
 <ul>
 <li>The "front door" pattern is the dominant published structure, in docs-adjacent guides and operator posts. <a href="#src-U1">[U1]</a><a href="#src-U5">[U5]</a><a href="#src-U6">[U6]</a><a href="#src-U8">[U8]</a></li>
-<li>A published cost comparison: send a job straight to the Bot that does it = 1 reply; through a chief of staff = at least 3 (hand-off, work, report back). Its stated rule: message the Bot yourself when you know which one does the job; use the chief for jobs that span Bots or have no obvious owner. This is a user site's analysis, not a vendor number. <a href="#src-U6">[U6]</a></li>
+<li>A published cost comparison <a href="#src-U6">[U6]</a>:<ul>
+<li>send a job straight to the Bot that does it = 1 reply</li>
+<li>through a chief of staff = at least 3 (hand-off, work, report back)</li>
+<li>Its stated rule: message the Bot yourself when you know which one does the job; use the chief for jobs that span Bots or have no obvious owner.</li>
+<li>This is a user site's analysis, not a vendor number.</li>
+</ul>
+</li>
 <li>Org-grid variant: one chief, one lead per department, support Bots folded into the lead, one writer per source of truth, urgent handoffs wake the other Bot and non-urgent ones are batched once a day. <a href="#src-U2">[U2]</a></li>
 </ul>
 <p>Gap: the vendor does not publish a rule on when to bypass the primary Bot. The 1-vs-3 reply count above is secondary.</p>
@@ -492,7 +498,7 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 </tr>
 <tr>
 <td>Limits</td>
-<td>50 routines per Bot; 20 run records per routine; schedules at least 5 minutes apart; 8 triggers per routine; 300 runs/hour across all routines; 200/hour per routine; over-limit runs fail and are not retried.</td>
+<td>• 50 routines per Bot<br>• 20 run records per routine<br>• schedules at least 5 minutes apart<br>• 8 triggers per routine<br>• 300 runs/hour across all routines<br>• 200/hour per routine<br>• over-limit runs fail and are not retried.</td>
 <td><a href="#src-D5">[D5]</a></td>
 </tr>
 <tr>
@@ -530,10 +536,19 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <ul>
 <li>A reply is billed for what the Bot had to read and do, so long chats cost more per reply. One account measured a one-line answer at about 0.01% of the weekly meter and a small web task at about three times that. <a href="#src-U7">[U7]</a></li>
 <li>Operator audit of one large setup: 81 to 94% of tokens were rereading repeated context (instructions and chat history); average about 142,000 tokens per paid call. <a href="#src-U4">[U4]</a></li>
-<li>Cloud Agents: official docs say Bots can hand coding to Cursor Cloud Agents and attach results. <a href="#src-D1">[D1]</a> A user site (Oct 6) says the agent's work counts on your Cursor plan and only the Bot's own turns spend weekly usage. That predates The X Subscription pooling and I could not confirm it in current docs. <a href="#src-U7">[U7]</a></li>
+<li>Cloud Agents:<ul>
+<li>official docs say Bots can hand coding to Cursor Cloud Agents and attach results. <a href="#src-D1">[D1]</a></li>
+<li>A user site (Oct 6) says the agent's work counts on your Cursor plan and only the Bot's own turns spend weekly usage. That predates The X Subscription pooling and I could not confirm it in current docs. <a href="#src-U7">[U7]</a></li>
+</ul>
+</li>
 </ul>
 <p>Not published (plainly): per-subagent cost, browser-use cost per step, cost of the primary Bot's own unprompted check-ins, a cost per routine run in dollars or percent. Do not rely on any such number from me.</p>
-<p>Measuring instrument that is official: <code>Settings &gt; Usage &amp; billing</code> shows usage "By Bot" or "By source" <a href="#src-D8">[D8]</a>; asking a Bot for a usage breakdown over more than 20 Bots or routines returns the top 20 with a note (changelog 1.2.0, Nov 16). <a href="#src-D11">[D11]</a> Note: a user guide from Oct 6 says there is no per-Bot split; the current docs show one, so that guide is stale on this point. <a href="#src-U7">[U7]</a><a href="#src-D8">[D8]</a></p>
+<p>Measuring instrument that is official:</p>
+<ul>
+<li><code>Settings &gt; Usage &amp; billing</code> shows usage "By Bot" or "By source" <a href="#src-D8">[D8]</a></li>
+<li>asking a Bot for a usage breakdown over more than 20 Bots or routines returns the top 20 with a note (changelog 1.2.0, Nov 16). <a href="#src-D11">[D11]</a></li>
+<li>Note: a user guide from Oct 6 says there is no per-Bot split; the current docs show one, so that guide is stale on this point. <a href="#src-U7">[U7]</a><a href="#src-D8">[D8]</a></li>
+</ul>
 <hr />
 <h2 id="7-team-size">7. Team size</h2>
 <p>Published, by type:</p>
@@ -556,14 +571,39 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <p>ADJACENT, general multi-agent guidance:</p>
 <ul>
 <li>Anthropic, Building effective agents: "find the simplest solution possible, and only increasing complexity when needed"; agentic systems "trade latency and cost for better task performance." <a href="#src-A1">[A1]</a></li>
-<li>Anthropic, multi-agent research system: "agents typically use about 4x more tokens than chat interactions, and multi-agent systems use about 15x more tokens than chats"; they need "tasks where the value of the task is high enough"; domains where agents share context or have many dependencies "are not a good fit"; they embedded scaling rules so simple work uses one agent. <a href="#src-A2">[A2]</a></li>
+<li>Anthropic, multi-agent research system <a href="#src-A2">[A2]</a>:<ul>
+<li>"agents typically use about 4x more tokens than chat interactions, and multi-agent systems use about 15x more tokens than chats"</li>
+<li>they need "tasks where the value of the task is high enough"</li>
+<li>domains where agents share context or have many dependencies "are not a good fit"</li>
+<li>they embedded scaling rules so simple work uses one agent.</li>
+</ul>
+</li>
 <li>Cognition, Don't Build Multi-Agents: in 2025 "running multiple agents in collaboration only results in fragile systems", because decisions disperse and context isn't shared; prefer a single-threaded agent. <a href="#src-A3">[A3]</a></li>
-<li>OpenAI, A practical guide to building agents: "maximize a single agent's capabilities first"; split when prompts have many conditional branches or tools are similar or overlapping ("fewer than 10 overlapping tools" can fail while 15+ distinct ones can work); manager vs decentralized patterns. <a href="#src-A4">[A4]</a></li>
+<li>OpenAI, A practical guide to building agents <a href="#src-A4">[A4]</a>:<ul>
+<li>"maximize a single agent's capabilities first"</li>
+<li>split when prompts have many conditional branches or tools are similar or overlapping ("fewer than 10 overlapping tools" can fail while 15+ distinct ones can work)</li>
+<li>manager vs decentralized patterns.</li>
+</ul>
+</li>
 </ul>
 <p>How this lines up with Grok Bot guidance: it matches "few good Bots," "one owner per stage," and "deterministic code before agents." It differs where Grok Bot's shared computer and persistent per-Bot memory make a single-job Bot cheap when idle. (Last sentence is mine: inference.)</p>
 <hr />
 <h2 id="9-inference-lean-team-recommendation-and-comparison-with-simons-team">9. INFERENCE: lean-team recommendation and comparison with Simon's team</h2>
-<p>Everything in this section is my inference from the sources above. I did not read the other bots' configs, routines, or usage. What I know about the roster comes only from the brief: a Chief orchestrator, 15 or more specialists, some overlapping pairs (Penny Prospector and Piper Pipeline; Nora News and Cooper news; Cleo Chemistry vs the chemistry-explainer skill; Yara and Xena alert bots; Inez Inbox), Sommer Summary and Lena Literary already merged into Rex, and three Nobel explainer group rooms.</p>
+<p>Everything in this section is my inference from the sources above. I did not read the other bots' configs, routines, or usage. What I know about the roster comes only from the brief:</p>
+<ul>
+<li>a Chief orchestrator</li>
+<li>15 or more specialists</li>
+<li>some overlapping pairs:<ul>
+<li>Penny Prospector and Piper Pipeline</li>
+<li>Nora News and Cooper news</li>
+<li>Cleo Chemistry vs the chemistry-explainer skill</li>
+<li>Yara and Xena alert bots</li>
+<li>Inez Inbox</li>
+</ul>
+</li>
+<li>Sommer Summary and Lena Literary already merged into Rex</li>
+<li>three Nobel explainer group rooms.</li>
+</ul>
 <h3 id="91-where-the-published-guidance-says-the-biggest-payoff-is">9.1 Where the published guidance says the biggest payoff is</h3>
 <ol>
 <li>Routines, not Bots. Docs say idle Bots and idle routines cost nothing and routine frequency is the swing factor. <a href="#src-D4">[D4]</a> Operators report the same: savings came from cutting routines. <a href="#src-U1">[U1]</a><a href="#src-U4">[U4]</a></li>
@@ -590,7 +630,14 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <li>Rex: has no routines (stated earlier in this conversation by Rex; not a published source), so nothing to cut there.</li>
 </ul>
 <h3 id="94-target-shape">9.4 Target shape</h3>
-<p>Directionally, a lean version would be Chief plus about five to seven Bots, each owning one domain, with shared capabilities in skills (not Bots), and event-based routines or scripts where possible. The number is my judgment from "a few good Bots" <a href="#src-X1">[X1]</a> and the three-to-five Bot examples in <a href="#src-U2">[U2]</a><a href="#src-D9">[D9]</a><a href="#src-X8">[X8]</a>; no source gives a number for a 16-Bot setup like Simon's. Decide after Section 9.2, using the usage chart.</p>
+<p>Directionally, a lean version would be:</p>
+<ul>
+<li>Chief plus about five to seven Bots, each owning one domain</li>
+<li>shared capabilities in skills (not Bots)</li>
+<li>event-based routines or scripts where possible</li>
+</ul>
+<p>The number is my judgment from "a few good Bots" <a href="#src-X1">[X1]</a> and the three-to-five Bot examples in <a href="#src-U2">[U2]</a><a href="#src-D9">[D9]</a><a href="#src-X8">[X8]</a>; no source gives a number for a 16-Bot setup like Simon's.</p>
+<p>Decide after Section 9.2, using the usage chart.</p>
 <h3 id="95-risks-to-weigh">9.5 Risks to weigh</h3>
 <ul>
 <li>Merging can cost per-Bot memory focus, which the docs value ("A Bot with one job builds up memory for that job"). <a href="#src-D1">[D1]</a></li>
