@@ -515,15 +515,17 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <p>Not published: whether each Watch-an-app check consumes usage when nothing changed. The changelog sentence about "scheduled checks" implies scheduled routines do spend on each run; the docs do not say the same for watch checks either way. Treat as unknown.</p>
 <hr />
 <h2 id="6-usage-cost-drivers-only-as-published">6. Usage cost drivers (only as published)</h2>
-<p>Official:
-1. Every Bot reply counts, "including replies in a group and messages between Bots." <a href="#src-D3">[D3]</a>
-2. Every routine run spends usage, including Test. <a href="#src-D4">[D4]</a>
-3. Work size: "how fast you use your usage depends on the kind of work you give Grok Bot and how much effort each task takes." Trial credit "is drawn down by how much work your agents do, measured by agent steps and tokens rather than the number of messages you send." <a href="#src-D7">[D7]</a>
-4. No model picker; Grok Bot chooses the model per task. <a href="#src-D7">[D7]</a>
-5. Weekly pool shared with Cursor and the Grok apps on The X Subscription; prepaid credit past the pool; on legacy Cursor plans, on-demand usage past the limit. A running task can go a little past a cap. <a href="#src-D7">[D7]</a>
-6. Team Bots: in a shared chat, usage is billed to the person the Bot is answering; a Slack reply to someone who has not linked an account, or is not on your team, uses your team's usage. (Applies to shared Team Bots, not personal Bots.) <a href="#src-D13">[D13]</a>
-7. Images generated with Grok Imagine count toward usage (changelog 1.0.3, Nov 12). <a href="#src-D11">[D11]</a>
-8. Corporate context: on Nov 1, 2026 Musk wrote "The cost of serving Grok Bot was unsustainably high relative to revenue" after users saw weekly limits hit early. No new published limits were announced. <a href="#src-T1">[T1]</a><a href="#src-T2">[T2]</a></p>
+<p>Official:</p>
+<ol>
+<li>Every Bot reply counts, "including replies in a group and messages between Bots." <a href="#src-D3">[D3]</a></li>
+<li>Every routine run spends usage, including Test. <a href="#src-D4">[D4]</a></li>
+<li>Work size: "how fast you use your usage depends on the kind of work you give Grok Bot and how much effort each task takes." Trial credit "is drawn down by how much work your agents do, measured by agent steps and tokens rather than the number of messages you send." <a href="#src-D7">[D7]</a></li>
+<li>No model picker; Grok Bot chooses the model per task. <a href="#src-D7">[D7]</a></li>
+<li>Weekly pool shared with Cursor and the Grok apps on The X Subscription; prepaid credit past the pool; on legacy Cursor plans, on-demand usage past the limit. A running task can go a little past a cap. <a href="#src-D7">[D7]</a></li>
+<li>Team Bots: in a shared chat, usage is billed to the person the Bot is answering; a Slack reply to someone who has not linked an account, or is not on your team, uses your team's usage. (Applies to shared Team Bots, not personal Bots.) <a href="#src-D13">[D13]</a></li>
+<li>Images generated with Grok Imagine count toward usage (changelog 1.0.3, Nov 12). <a href="#src-D11">[D11]</a></li>
+<li>Corporate context: on Nov 1, 2026 Musk wrote "The cost of serving Grok Bot was unsustainably high relative to revenue" after users saw weekly limits hit early. No new published limits were announced. <a href="#src-T1">[T1]</a><a href="#src-T2">[T2]</a></li>
+</ol>
 <p>User-sourced (not official):</p>
 <ul>
 <li>A reply is billed for what the Bot had to read and do, so long chats cost more per reply. One account measured a one-line answer at about 0.01% of the weekly meter and a small web task at about three times that. <a href="#src-U7">[U7]</a></li>
@@ -539,17 +541,15 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 <li>Official: no recommended roster size. Group chats 2 to 6 Bots. 50 routines per Bot. <a href="#src-D3">[D3]</a><a href="#src-D5">[D5]</a></li>
 <li>Staff: "a few good bots." <a href="#src-X1">[X1]</a></li>
 <li>Vendor's own examples: three-Bot campaign, month-end, and support teams; five Bots for accounting. <a href="#src-D9">[D9]</a><a href="#src-X8">[X8]</a></li>
-<li>User write-ups (self-reported):</li>
+<li>User write-ups (self-reported):<ul>
 <li>57 to 38 Bots after merging, with routines cut from 47 to 38. <a href="#src-U1">[U1]</a></li>
 <li>Solo founder: start with three Bots (chief plus two desks), use for a week before adding a fourth, stop creating Bots for 14 days when sprawl starts. <a href="#src-U2">[U2]</a></li>
 <li>36 Bots in 9 days, run through one chief and dr eggbot, with downsides listed (drift, usage, leftovers). <a href="#src-U5">[U5]</a></li>
 <li>29 Bots at peak; the author's audit recommended no new Bots and cutting five (four were group chats). <a href="#src-U4">[U4]</a></li>
-<li>
-<p>21 Bots: author reports eye-watering usage and asks whether 2 or 3 leaner Bots would be better (no authoritative answer in the thread I could read). <a href="#src-U3">[U3]</a></p>
+<li>21 Bots: author reports eye-watering usage and asks whether 2 or 3 leaner Bots would be better (no authoritative answer in the thread I could read). <a href="#src-U3">[U3]</a></li>
+</ul>
 </li>
-<li>
-<p>Rule of thumb from a user site: split a Bot only when the rules that make one job good make the other worse; a merely busy Bot is one Bot with a schedule. That site also sells an alternative product, so treat as opinion. <a href="#src-U8">[U8]</a></p>
-</li>
+<li>Rule of thumb from a user site: split a Bot only when the rules that make one job good make the other worse; a merely busy Bot is one Bot with a schedule. That site also sells an alternative product, so treat as opinion. <a href="#src-U8">[U8]</a></li>
 </ul>
 <hr />
 <h2 id="8-adjacent-guidance-not-about-grok-bot-labeled-so">8. ADJACENT guidance (not about Grok Bot; labeled so)</h2>
