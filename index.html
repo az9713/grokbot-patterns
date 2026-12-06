@@ -252,15 +252,19 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 </table></div>
 <hr />
 <h2 id="4-routing-and-orchestration-front-door-vs-direct-access">4. Routing and orchestration: front door vs direct access</h2>
-<p>Official:
-- Primary Bot is "your main point of contact... coordinates your other Bots." Start new work there. [D1][D2]
-- Bot-to-Bot handoff is an asynchronous message: "The receiving Bot wakes, handles the request, and can reply later." Use it when one Bot owns a source, a specialist should review, a blocker belongs to another role, or a long job should continue. Ask for a single owner per stage. [D3]
-- Bot-to-group handoff messages are text-only; approvals, secret requests, and email/Slack drafts do not appear in a group chat. [D3]
-- Ask first rules "always stop matching actions for you"; background work that raises an approval card gives it 30 minutes before it expires. [D10]</p>
-<p>User write-ups (not official):
-- The "front door" pattern is the dominant published structure, in docs-adjacent guides and operator posts. [U1][U5][U6][U8]
-- A published cost comparison: send a job straight to the Bot that does it = 1 reply; through a chief of staff = at least 3 (hand-off, work, report back). Its stated rule: message the Bot yourself when you know which one does the job; use the chief for jobs that span Bots or have no obvious owner. This is a user site's analysis, not a vendor number. [U6]
-- Org-grid variant: one chief, one lead per department, support Bots folded into the lead, one writer per source of truth, urgent handoffs wake the other Bot and non-urgent ones are batched once a day. [U2]</p>
+<p>Official:</p>
+<ul>
+<li>Primary Bot is "your main point of contact... coordinates your other Bots." Start new work there. [D1][D2]</li>
+<li>Bot-to-Bot handoff is an asynchronous message: "The receiving Bot wakes, handles the request, and can reply later." Use it when one Bot owns a source, a specialist should review, a blocker belongs to another role, or a long job should continue. Ask for a single owner per stage. [D3]</li>
+<li>Bot-to-group handoff messages are text-only; approvals, secret requests, and email/Slack drafts do not appear in a group chat. [D3]</li>
+<li>Ask first rules "always stop matching actions for you"; background work that raises an approval card gives it 30 minutes before it expires. [D10]</li>
+</ul>
+<p>User write-ups (not official):</p>
+<ul>
+<li>The "front door" pattern is the dominant published structure, in docs-adjacent guides and operator posts. [U1][U5][U6][U8]</li>
+<li>A published cost comparison: send a job straight to the Bot that does it = 1 reply; through a chief of staff = at least 3 (hand-off, work, report back). Its stated rule: message the Bot yourself when you know which one does the job; use the chief for jobs that span Bots or have no obvious owner. This is a user site's analysis, not a vendor number. [U6]</li>
+<li>Org-grid variant: one chief, one lead per department, support Bots folded into the lead, one writer per source of truth, urgent handoffs wake the other Bot and non-urgent ones are batched once a day. [U2]</li>
+</ul>
 <p>Gap: the vendor does not publish a rule on when to bypass the primary Bot. The 1-vs-3 reply count above is secondary.</p>
 <hr />
 <h2 id="5-routines-vs-event-listeners-vs-polling">5. Routines vs event listeners vs polling</h2>
@@ -338,32 +342,42 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 6. Team Bots: in a shared chat, usage is billed to the person the Bot is answering; a Slack reply to someone who has not linked an account, or is not on your team, uses your team's usage. (Applies to shared Team Bots, not personal Bots.) [D13]
 7. Images generated with Grok Imagine count toward usage (changelog 1.0.3, Nov 12). [D11]
 8. Corporate context: on Nov 1, 2026 Musk wrote "The cost of serving Grok Bot was unsustainably high relative to revenue" after users saw weekly limits hit early. No new published limits were announced. [T1][T2]</p>
-<p>User-sourced (not official):
-- A reply is billed for what the Bot had to read and do, so long chats cost more per reply. One account measured a one-line answer at about 0.01% of the weekly meter and a small web task at about three times that. [U7]
-- Operator audit of one large setup: 81 to 94% of tokens were rereading repeated context (instructions and chat history); average about 142,000 tokens per paid call. [U4]
-- Cloud Agents: official docs say Bots can hand coding to Cursor Cloud Agents and attach results. [D1] A user site (Oct 6) says the agent's work counts on your Cursor plan and only the Bot's own turns spend weekly usage. That predates The X Subscription pooling and I could not confirm it in current docs. [U7]</p>
+<p>User-sourced (not official):</p>
+<ul>
+<li>A reply is billed for what the Bot had to read and do, so long chats cost more per reply. One account measured a one-line answer at about 0.01% of the weekly meter and a small web task at about three times that. [U7]</li>
+<li>Operator audit of one large setup: 81 to 94% of tokens were rereading repeated context (instructions and chat history); average about 142,000 tokens per paid call. [U4]</li>
+<li>Cloud Agents: official docs say Bots can hand coding to Cursor Cloud Agents and attach results. [D1] A user site (Oct 6) says the agent's work counts on your Cursor plan and only the Bot's own turns spend weekly usage. That predates The X Subscription pooling and I could not confirm it in current docs. [U7]</li>
+</ul>
 <p>Not published (plainly): per-subagent cost, browser-use cost per step, cost of the primary Bot's own unprompted check-ins, a cost per routine run in dollars or percent. Do not rely on any such number from me.</p>
 <p>Measuring instrument that is official: <code>Settings &gt; Usage &amp; billing</code> shows usage "By Bot" or "By source" [D8]; asking a Bot for a usage breakdown over more than 20 Bots or routines returns the top 20 with a note (changelog 1.2.0, Nov 16). [D11] Note: a user guide from Oct 6 says there is no per-Bot split; the current docs show one, so that guide is stale on this point. [U7][D8]</p>
 <hr />
 <h2 id="7-team-size">7. Team size</h2>
-<p>Published, by type:
-- Official: no recommended roster size. Group chats 2 to 6 Bots. 50 routines per Bot. [D3][D5]
-- Staff: "a few good bots." [X1]
-- Vendor's own examples: three-Bot campaign, month-end, and support teams; five Bots for accounting. [D9][X8]
-- User write-ups (self-reported):
-  - 57 to 38 Bots after merging, with routines cut from 47 to 38. [U1]
-  - Solo founder: start with three Bots (chief plus two desks), use for a week before adding a fourth, stop creating Bots for 14 days when sprawl starts. [U2]
-  - 36 Bots in 9 days, run through one chief and dr eggbot, with downsides listed (drift, usage, leftovers). [U5]
-  - 29 Bots at peak; the author's audit recommended no new Bots and cutting five (four were group chats). [U4]
-  - 21 Bots: author reports eye-watering usage and asks whether 2 or 3 leaner Bots would be better (no authoritative answer in the thread I could read). [U3]
-- Rule of thumb from a user site: split a Bot only when the rules that make one job good make the other worse; a merely busy Bot is one Bot with a schedule. That site also sells an alternative product, so treat as opinion. [U8]</p>
+<p>Published, by type:</p>
+<ul>
+<li>Official: no recommended roster size. Group chats 2 to 6 Bots. 50 routines per Bot. [D3][D5]</li>
+<li>Staff: "a few good bots." [X1]</li>
+<li>Vendor's own examples: three-Bot campaign, month-end, and support teams; five Bots for accounting. [D9][X8]</li>
+<li>User write-ups (self-reported):</li>
+<li>57 to 38 Bots after merging, with routines cut from 47 to 38. [U1]</li>
+<li>Solo founder: start with three Bots (chief plus two desks), use for a week before adding a fourth, stop creating Bots for 14 days when sprawl starts. [U2]</li>
+<li>36 Bots in 9 days, run through one chief and dr eggbot, with downsides listed (drift, usage, leftovers). [U5]</li>
+<li>29 Bots at peak; the author's audit recommended no new Bots and cutting five (four were group chats). [U4]</li>
+<li>
+<p>21 Bots: author reports eye-watering usage and asks whether 2 or 3 leaner Bots would be better (no authoritative answer in the thread I could read). [U3]</p>
+</li>
+<li>
+<p>Rule of thumb from a user site: split a Bot only when the rules that make one job good make the other worse; a merely busy Bot is one Bot with a schedule. That site also sells an alternative product, so treat as opinion. [U8]</p>
+</li>
+</ul>
 <hr />
 <h2 id="8-adjacent-guidance-not-about-grok-bot-labeled-so">8. ADJACENT guidance (not about Grok Bot; labeled so)</h2>
-<p>ADJACENT, general multi-agent guidance:
-- Anthropic, Building effective agents: "find the simplest solution possible, and only increasing complexity when needed"; agentic systems "trade latency and cost for better task performance." [A1]
-- Anthropic, multi-agent research system: "agents typically use about 4x more tokens than chat interactions, and multi-agent systems use about 15x more tokens than chats"; they need "tasks where the value of the task is high enough"; domains where agents share context or have many dependencies "are not a good fit"; they embedded scaling rules so simple work uses one agent. [A2]
-- Cognition, Don't Build Multi-Agents: in 2025 "running multiple agents in collaboration only results in fragile systems", because decisions disperse and context isn't shared; prefer a single-threaded agent. [A3]
-- OpenAI, A practical guide to building agents: "maximize a single agent's capabilities first"; split when prompts have many conditional branches or tools are similar or overlapping ("fewer than 10 overlapping tools" can fail while 15+ distinct ones can work); manager vs decentralized patterns. [A4]</p>
+<p>ADJACENT, general multi-agent guidance:</p>
+<ul>
+<li>Anthropic, Building effective agents: "find the simplest solution possible, and only increasing complexity when needed"; agentic systems "trade latency and cost for better task performance." [A1]</li>
+<li>Anthropic, multi-agent research system: "agents typically use about 4x more tokens than chat interactions, and multi-agent systems use about 15x more tokens than chats"; they need "tasks where the value of the task is high enough"; domains where agents share context or have many dependencies "are not a good fit"; they embedded scaling rules so simple work uses one agent. [A2]</li>
+<li>Cognition, Don't Build Multi-Agents: in 2025 "running multiple agents in collaboration only results in fragile systems", because decisions disperse and context isn't shared; prefer a single-threaded agent. [A3]</li>
+<li>OpenAI, A practical guide to building agents: "maximize a single agent's capabilities first"; split when prompts have many conditional branches or tools are similar or overlapping ("fewer than 10 overlapping tools" can fail while 15+ distinct ones can work); manager vs decentralized patterns. [A4]</li>
+</ul>
 <p>How this lines up with Grok Bot guidance: it matches "few good Bots," "one owner per stage," and "deterministic code before agents." It differs where Grok Bot's shared computer and persistent per-Bot memory make a single-job Bot cheap when idle. (Last sentence is mine: inference.)</p>
 <hr />
 <h2 id="9-inference-lean-team-recommendation-and-comparison-with-simons-team">9. INFERENCE: lean-team recommendation and comparison with Simon's team</h2>
@@ -422,47 +436,57 @@ th{background:#1e293b;color:#e2e8f0} tr:nth-child(even) td{background:#131c31}
 </ol>
 <hr />
 <h2 id="sources">Sources</h2>
-<p>Official docs and changelog (docs.grok.com; same pages mirrored at docs.x.ai):
-- [D1] How Grok Bot works: <a href="https://docs.grok.com/grok-bot/how-grok-bot-works">https://docs.grok.com/grok-bot/how-grok-bot-works</a>
-- [D2] Create and manage Bots: <a href="https://docs.grok.com/grok-bot/bots">https://docs.grok.com/grok-bot/bots</a>
-- [D3] Message and collaborate: <a href="https://docs.grok.com/grok-bot/chat-and-collaboration">https://docs.grok.com/grok-bot/chat-and-collaboration</a>
-- [D4] Skills and routines: <a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">https://docs.grok.com/grok-bot/skills-routines-and-automations</a>
-- [D5] Routine triggers: <a href="https://docs.grok.com/grok-bot/routine-triggers">https://docs.grok.com/grok-bot/routine-triggers</a>
-- [D6] When your Bot takes initiative: <a href="https://docs.grok.com/grok-bot/initiative">https://docs.grok.com/grok-bot/initiative</a>
-- [D7] FAQ: <a href="https://docs.grok.com/grok-bot/faq">https://docs.grok.com/grok-bot/faq</a>
-- [D8] Settings and notifications (Usage and billing): <a href="https://docs.grok.com/grok-bot/settings-and-notifications">https://docs.grok.com/grok-bot/settings-and-notifications</a>
-- [D9] Use cases: <a href="https://docs.grok.com/grok-bot/use-cases">https://docs.grok.com/grok-bot/use-cases</a>
-- [D10] Approvals, security, and privacy: <a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy">https://docs.grok.com/grok-bot/approvals-security-and-privacy</a>
-- [D11] Grok Bot changelog: <a href="https://grok.com/product/bot/changelog">https://grok.com/product/bot/changelog</a>
-- [D13] Team Bots (whose computer and usage): <a href="https://docs.grok.com/grok-bot/team-bots">https://docs.grok.com/grok-bot/team-bots</a>
-- [D12] Launch post (Aug 11, 2026): <a href="https://forum.cursor.com/t/introducing-grok-bot/168053">https://forum.cursor.com/t/introducing-grok-bot/168053</a>
-- [X5b] dr eggbot listing: <a href="https://x.ai/bot/_jOdbfkB16zxu7MRcmReE">https://x.ai/bot/_jOdbfkB16zxu7MRcmReE</a></p>
-<p>Posts from the Grok Bot team on X:
-- [X1] @poteto, Oct 31, 2026, "short grok bot guide on how i create high quality bots and manage my team": <a href="https://x.com/i/status/2116576229319233596">https://x.com/i/status/2116576229319233596</a>
-- [X2] @poteto, Oct 31, 2026, "more tips" (routines, hourly, scripts): <a href="https://x.com/poteto/status/2116580481236115933">https://x.com/poteto/status/2116580481236115933</a>
-- [X3] @poteto, Dec 1, 2026, convert routines to event-based: <a href="https://x.com/poteto/status/2127826975704088770">https://x.com/poteto/status/2127826975704088770</a>
-- [X4] @bot, Dec 1, 2026, "Grok Bot now acts as soon as an event happens": <a href="https://x.com/bot/status/2127825509849743636">https://x.com/bot/status/2127825509849743636</a>
-- [X5] @poteto, Nov 9, 2026, reply on deterministic checks saving tokens: <a href="https://x.com/poteto/status/2119607350453776677">https://x.com/poteto/status/2119607350453776677</a>
-- [X6] @poteto, Nov 7, 2026, "inverse pyramid" reply: <a href="https://x.com/poteto/status/2118904450106654888">https://x.com/poteto/status/2118904450106654888</a>
-- [X7] @poteto, Nov 6, 2026, "the more deterministic the better (and token efficient)": <a href="https://x.com/poteto/status/2118613050462728659">https://x.com/poteto/status/2118613050462728659</a>
-- [X8] @bot, Nov 17, 2026 and the linked article "Building an accounting team with Grok Bot": <a href="https://x.com/bot/status/2122771386456551516">https://x.com/bot/status/2122771386456551516</a> and <a href="https://grok.com/news/grok-bot-accounting">https://grok.com/news/grok-bot-accounting</a></p>
-<p>Press on cost:
-- [T1] TechCrunch, Nov 2, 2026: <a href="https://techcrunch.com/2026/11/02/elon-musk-throttles-grok-bot-limits-due-to-unsustainably-high-costs/">https://techcrunch.com/2026/11/02/elon-musk-throttles-grok-bot-limits-due-to-unsustainably-high-costs/</a>
-- [T2] On The Wire, Nov 3, 2026 (no published change to limits found): <a href="https://onthewire.ai/article/musk-says-grok-bot-s-serving-cost-was-unsustainably-high-we-found-no-published-c">https://onthewire.ai/article/musk-says-grok-bot-s-serving-cost-was-unsustainably-high-we-found-no-published-c</a></p>
-<p>User write-ups and third-party guides (secondary; treat as opinion or self-report):
-- [U1] Brantley Brumley II, "I Run 40 Grok Bots", Nov 17, 2026: <a href="https://conductingthecode.com/blog/how-i-run-my-grok-bots/">https://conductingthecode.com/blog/how-i-run-my-grok-bots/</a>
-- [U2] "I had too many Grok Bots. Then I built an org grid.", Oct 29, 2026: <a href="https://founderoffduty.beehiiv.com/p/org-grid-grok-bots">https://founderoffduty.beehiiv.com/p/org-grid-grok-bots</a>
-- [U3] r/GrokBot, "Running about 20 Grok Bots as a team and burning through usage": <a href="https://www.reddit.com/r/GrokBot/comments/1xembjd/running_about_20_grok_bots_as_a_team_and_burning/">https://www.reddit.com/r/GrokBot/comments/1xembjd/running_about_20_grok_bots_as_a_team_and_burning/</a>
-- [U4] David Marshall, "My one-person AI org was billing over $550 a day": <a href="https://davidmarshall.ai/journal/ai-org/">https://davidmarshall.ai/journal/ai-org/</a>
-- [U5] alexop.dev, "How I Use Grok Bot: 36 AI Agents in 9 Days", Nov 1, 2026: <a href="https://alexop.dev/posts/how-i-use-grok-bot/">https://alexop.dev/posts/how-i-use-grok-bot/</a>
-- [U6] learngrokbot, Chief of staff (verified Oct 6, 2026): <a href="https://learngrokbot.com/chief-of-staff">https://learngrokbot.com/chief-of-staff</a>
-- [U7] learngrokbot, usage running out (verified Oct 6, 2026): <a href="https://learngrokbot.com/usage-running-out">https://learngrokbot.com/usage-running-out</a>
-- [U8] squad.so, Eight rules (vendor of a competing product): <a href="https://squad.so/resources/grok-bot-best-practices">https://squad.so/resources/grok-bot-best-practices</a>
-- [U9] Taskade overview (Nov 25, 2026), secondary summary of routine limits and usage rules: <a href="https://www.taskade.com/blog/grok-bot-explained">https://www.taskade.com/blog/grok-bot-explained</a></p>
-<p>ADJACENT sources (not about Grok Bot):
-- [A1] Anthropic, Building effective agents (Dec 19, 2024): <a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a>
-- [A2] Anthropic, How we built our multi-agent research system (Jun 13, 2025): <a href="https://www.anthropic.com/engineering/multi-agent-research-system">https://www.anthropic.com/engineering/multi-agent-research-system</a>
-- [A3] Cognition, Don't Build Multi-Agents (Jun 12, 2025): <a href="https://cognition.ai/blog/dont-build-multi-agents">https://cognition.ai/blog/dont-build-multi-agents</a>
-- [A4] OpenAI, A practical guide to building agents: <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf</a></p>
+<p>Official docs and changelog (docs.grok.com; same pages mirrored at docs.x.ai):</p>
+<ul>
+<li>[D1] <a href="https://docs.grok.com/grok-bot/how-grok-bot-works">How Grok Bot works</a></li>
+<li>[D2] <a href="https://docs.grok.com/grok-bot/bots">Create and manage Bots</a></li>
+<li>[D3] <a href="https://docs.grok.com/grok-bot/chat-and-collaboration">Message and collaborate</a></li>
+<li>[D4] <a href="https://docs.grok.com/grok-bot/skills-routines-and-automations">Skills and routines</a></li>
+<li>[D5] <a href="https://docs.grok.com/grok-bot/routine-triggers">Routine triggers</a></li>
+<li>[D6] <a href="https://docs.grok.com/grok-bot/initiative">When your Bot takes initiative</a></li>
+<li>[D7] <a href="https://docs.grok.com/grok-bot/faq">FAQ</a></li>
+<li>[D8] <a href="https://docs.grok.com/grok-bot/settings-and-notifications">Settings and notifications (Usage and billing)</a></li>
+<li>[D9] <a href="https://docs.grok.com/grok-bot/use-cases">Use cases</a></li>
+<li>[D10] <a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy">Approvals, security, and privacy</a></li>
+<li>[D11] <a href="https://grok.com/product/bot/changelog">Grok Bot changelog</a></li>
+<li>[D13] <a href="https://docs.grok.com/grok-bot/team-bots">Team Bots (whose computer and usage)</a></li>
+<li>[D12] <a href="https://forum.cursor.com/t/introducing-grok-bot/168053">Launch post (Aug 11, 2026)</a></li>
+<li>[X5b] <a href="https://x.ai/bot/_jOdbfkB16zxu7MRcmReE">dr eggbot listing</a></li>
+</ul>
+<p>Posts from the Grok Bot team on X:</p>
+<ul>
+<li>[X1] <a href="https://x.com/i/status/2116576229319233596">@poteto, Oct 31, 2026, "short grok bot guide on how i create high quality bots and manage my team"</a></li>
+<li>[X2] <a href="https://x.com/poteto/status/2116580481236115933">@poteto, Oct 31, 2026, "more tips" (routines, hourly, scripts)</a></li>
+<li>[X3] <a href="https://x.com/poteto/status/2127826975704088770">@poteto, Dec 1, 2026, convert routines to event-based</a></li>
+<li>[X4] <a href="https://x.com/bot/status/2127825509849743636">@bot, Dec 1, 2026, "Grok Bot now acts as soon as an event happens"</a></li>
+<li>[X5] <a href="https://x.com/poteto/status/2119607350453776677">@poteto, Nov 9, 2026, reply on deterministic checks saving tokens</a></li>
+<li>[X6] <a href="https://x.com/poteto/status/2118904450106654888">@poteto, Nov 7, 2026, "inverse pyramid" reply</a></li>
+<li>[X7] <a href="https://x.com/poteto/status/2118613050462728659">@poteto, Nov 6, 2026, "the more deterministic the better (and token efficient)"</a></li>
+<li>[X8] <a href="https://x.com/bot/status/2122771386456551516">@bot, Nov 17, 2026</a> and the linked article <a href="https://grok.com/news/grok-bot-accounting">"Building an accounting team with Grok Bot"</a></li>
+</ul>
+<p>Press on cost:</p>
+<ul>
+<li>[T1] <a href="https://techcrunch.com/2026/11/02/elon-musk-throttles-grok-bot-limits-due-to-unsustainably-high-costs/">TechCrunch, Nov 2, 2026</a></li>
+<li>[T2] <a href="https://onthewire.ai/article/musk-says-grok-bot-s-serving-cost-was-unsustainably-high-we-found-no-published-c">On The Wire, Nov 3, 2026 (no published change to limits found)</a></li>
+</ul>
+<p>User write-ups and third-party guides (secondary; treat as opinion or self-report):</p>
+<ul>
+<li>[U1] <a href="https://conductingthecode.com/blog/how-i-run-my-grok-bots/">Brantley Brumley II, "I Run 40 Grok Bots", Nov 17, 2026</a></li>
+<li>[U2] <a href="https://founderoffduty.beehiiv.com/p/org-grid-grok-bots">"I had too many Grok Bots. Then I built an org grid.", Oct 29, 2026</a></li>
+<li>[U3] <a href="https://www.reddit.com/r/GrokBot/comments/1xembjd/running_about_20_grok_bots_as_a_team_and_burning/">r/GrokBot, "Running about 20 Grok Bots as a team and burning through usage"</a></li>
+<li>[U4] <a href="https://davidmarshall.ai/journal/ai-org/">David Marshall, "My one-person AI org was billing over $550 a day"</a></li>
+<li>[U5] <a href="https://alexop.dev/posts/how-i-use-grok-bot/">alexop.dev, "How I Use Grok Bot: 36 AI Agents in 9 Days", Nov 1, 2026</a></li>
+<li>[U6] <a href="https://learngrokbot.com/chief-of-staff">learngrokbot, Chief of staff (verified Oct 6, 2026)</a></li>
+<li>[U7] <a href="https://learngrokbot.com/usage-running-out">learngrokbot, usage running out (verified Oct 6, 2026)</a></li>
+<li>[U8] <a href="https://squad.so/resources/grok-bot-best-practices">squad.so, Eight rules (vendor of a competing product)</a></li>
+<li>[U9] <a href="https://www.taskade.com/blog/grok-bot-explained">Taskade overview (Nov 25, 2026), secondary summary of routine limits and usage rules</a></li>
+</ul>
+<p>ADJACENT sources (not about Grok Bot):</p>
+<ul>
+<li>[A1] <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents (Dec 19, 2024)</a></li>
+<li>[A2] <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system (Jun 13, 2025)</a></li>
+<li>[A3] <a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition, Don't Build Multi-Agents (Jun 12, 2025)</a></li>
+<li>[A4] <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI, A practical guide to building agents</a></li>
+</ul>
 <p>Local copies of the docs pages used are in /workspace/grokbot-teams/src/.</p>
 </main></body></html>
